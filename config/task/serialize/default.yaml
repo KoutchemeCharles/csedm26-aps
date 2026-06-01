@@ -1,0 +1,18 @@
+kind: serialize
+name: serialize
+description: >
+  Walk the CodeBench dataset, parse keystroke logs, and emit TRL tool-calling
+  CSVs grouped by year (2023.csv + 2024.csv).
+
+codebench_root: /path/to/codebench
+descriptions_csv: /path/to/codebench/problems-descriptions.csv
+semesters:
+  - "2023-1"
+  - "2023-2"
+  - "2024-1"
+output_base: /path/to/experiments
+description_language: en
+filter_has_description: true
+# output_name: null  # set to a single-file name (e.g. "2024-1") to override year-bucket mode
+# filter_outliers: true   # drop num_actions > median + outlier_k*MAD per bucket (default true)
+# outlier_k: 3.0          # MAD multiplier for upper bound (default 3.0)

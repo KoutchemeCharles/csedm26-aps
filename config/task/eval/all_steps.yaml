@@ -1,0 +1,11 @@
+kind: eval
+name: eval_all_steps
+description: >
+  Predict at every assistant turn in teacher-forcing mode.
+  Generates one sample per (conversation, step).
+mode: all
+batch_size: 64
+seed: 42
+
+gen_kwargs:
+  temperature: 0.0

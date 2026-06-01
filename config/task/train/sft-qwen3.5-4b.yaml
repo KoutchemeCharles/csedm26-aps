@@ -1,0 +1,40 @@
+kind: sft
+name: sft
+
+# Dataset
+max_length: 4096
+max_seq_length: 4096
+val_ratio: 0.2          # student-level held-out fraction for in-training validation (0 = none)
+
+# Training
+# GPU: any device with min-vram:35g (A100-80G or H100 with ≥35 GB MIG slice).
+# Submit with: --partition=gpu --gres=gpu:1,min-vram:35g
+# 4B model (Qwen3.5-4B = 4.66B): weights=9 GB bf16, LoRA+optim~2.7 GB, activations@batch=4~18 GB → ~30 GB peak
+# A100/H100 also enable FA2 (sm_80+) and native bf16, giving meaningful throughput gains over V100
+epochs: 1
+per_device_train_batch_size: 2     # 2x packed seqs of 4096 tokens per step
+gradient_accumulation_steps: 8    # effective batch = 16
+learning_rate: 2.0e-4
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+logging_steps: 10
+save_steps: 0.1
+eval_strategy: "steps"
+eval_steps: 0.1
+
+use_gradient_checkpointing: "unsloth"
+
+# LoRA
+lora:
+  r: 32
+  alpha: 32
+  dropout: 0.0
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj

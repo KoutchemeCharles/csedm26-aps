@@ -1,0 +1,26 @@
+name: Qwen/Qwen3.5-4B
+
+tool_call_format: qwen
+
+vllm_kwargs:
+  max_model_len: 8192
+  gpu_memory_utilization: 0.90
+  enable_prefix_caching: true
+  trust_remote_code: true
+
+# Non-thinking text-task profile from the Qwen3.5-4B model card.
+gen_kwargs:
+  seed: 42
+  temperature: 0.7
+  max_tokens: 512
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+  presence_penalty: 1.5
+
+chat_kwargs:
+  enable_thinking: false
+
+train_kwargs:
+  instruction_part: "<|im_start|>user\n"
+  response_part: "<|im_start|>assistant\n"

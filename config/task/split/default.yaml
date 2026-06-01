@@ -1,0 +1,7 @@
+kind: split
+name: split
+description: Student-level 80/20 train/test split of a serialized CSV.
+
+input: /path/to/experiments/datasets/codebench/2024-1.csv
+output_dir: /path/to/experiments/datasets/codebench/splits
+test_ratio: 0.2

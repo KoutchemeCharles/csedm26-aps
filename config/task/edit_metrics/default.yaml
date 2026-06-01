@@ -1,0 +1,13 @@
+kind: edit_metrics
+name: edit_metrics
+description: >
+  Table 2 metrics: CodeBLEU and grade proximity on matched modification pairs.
+  A pair is matched when both the ground-truth and predicted action are in
+  {EDIT, ADD, DELETE}. Grade proximity = 1 - |v(pred_state) - v(gt_state)|
+  where v(c) = passed_tests / total_tests using CodeBench test cases.
+
+codebench_root: /path/to/codebench
+# predictions: /scratch/.../inference.jsonl  # defaults to <save_dir>/inference.jsonl
+# dataset:     /scratch/.../2024-1.csv       # or supply via config.dataset[0].path
+# output_dir:  /scratch/.../edit_quality     # defaults to <save_dir>/edit_quality
+skip_test_execution: false

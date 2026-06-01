@@ -1,0 +1,13 @@
+kind: serialize
+name: serialize_2023-1
+
+codebench_root: /path/to/codebench
+descriptions_csv: /path/to/codebench/problems-descriptions.csv
+semesters:
+  - "2023-1"
+output_base: /path/to/experiments
+output_name: "2023-1"
+description_language: en
+filter_has_description: true
+# filter_outliers: true   # drop num_actions > median + outlier_k*MAD per bucket (default true)
+# outlier_k: 3.0          # MAD multiplier for upper bound (default 3.0)

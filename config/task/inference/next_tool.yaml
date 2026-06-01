@@ -1,0 +1,12 @@
+kind: inference
+name: inference_next_tool
+description: >
+  Continue from a randomly selected assistant turn and predict the next
+  tool call. Measures tool-name accuracy and argument similarity.
+
+n_samples: 50
+batch_size: 32
+seed: 42
+
+gen_kwargs:
+  temperature: 0.0

@@ -1,0 +1,13 @@
+kind: metrics
+name: metrics
+description: >
+  Table 1 metrics: macro F1 and per-class F1 across action types
+  (EDIT, ADD, DELETE, EXECUTE, SUBMIT), accuracy, and parse-failure rate.
+  FORMAT_FAILURE is excluded from the label set used for F1 computation.
+
+# If omitted, defaults to <save_dir>/inference.jsonl
+# input: /scratch/.../inference.jsonl
+# output_dir: /scratch/.../metrics
+
+exclude_actions:
+  - GIVE_UP

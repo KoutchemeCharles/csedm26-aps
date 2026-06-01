@@ -1,0 +1,25 @@
+name: csedm26-aps
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - torch
+      - transformers
+      - trl
+      - unsloth
+      - vllm
+      - datasets
+      - pandas
+      - numpy
+      - scikit-learn
+      - tqdm
+      - rich
+      - dotmap
+      - pyyaml
+      - codebleu
+      - python-dotenv
+      - jupyter
+      - ipykernel

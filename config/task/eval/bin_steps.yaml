@@ -1,0 +1,15 @@
+kind: eval
+name: eval_bin_steps
+description: >
+  Bin-based sampling (Worden et al. 2026): divide each trajectory into bins of
+  bin_size steps, skip the first bin (cold-start artifact), and within each
+  remaining bin take at most one edit-type step (EDIT/ADD/DELETE) and one
+  non-edit-type step (EXECUTE/SUBMIT). ~60-70% cheaper than mode=all while
+  maintaining balanced action-type and position coverage.
+mode: bin
+bin_size: 5
+batch_size: 64
+seed: 42
+
+gen_kwargs:
+  temperature: 0.0
